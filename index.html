@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>購買清單</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Purchase Planner</p>
+          <h1 id="page-title">購買清單</h1>
+          <p class="hero-copy">
+            記錄購買日期、商品圖片、運費、是否包郵、稅費與總額；支援多項商品的運費與金額自動加總。
+          </p>
+        </div>
+        <div class="summary-card" aria-live="polite">
+          <span>應付總額</span>
+          <strong id="grandTotal">$0.00</strong>
+          <small>商品小計 + 運費總和 + 稅費總和</small>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="form-title">新增商品</h2>
+            <p>可輸入圖片網址；若商品包郵，該筆運費會自動以 0 計算。</p>
+          </div>
+        </div>
+
+        <form id="purchaseForm" class="purchase-form">
+          <label>
+            購買日期
+            <input id="purchaseDate" type="date" required />
+          </label>
+          <label>
+            商品名稱
+            <input id="productName" type="text" placeholder="例如：無線滑鼠" required />
+          </label>
+          <label>
+            商品圖片網址
+            <input id="imageUrl" type="url" placeholder="https://example.com/item.jpg" />
+          </label>
+          <label>
+            商品金額
+            <input id="itemPrice" type="number" min="0" step="0.01" placeholder="0.00" required />
+          </label>
+          <label>
+            運費
+            <input id="shippingFee" type="number" min="0" step="0.01" placeholder="0.00" />
+          </label>
+          <label>
+            稅費
+            <input id="taxFee" type="number" min="0" step="0.01" placeholder="0.00" />
+          </label>
+          <label class="checkbox-label">
+            <input id="freeShipping" type="checkbox" />
+            <span>包郵 / 免運費</span>
+          </label>
+          <button type="submit">加入清單</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <div class="section-heading list-heading">
+          <div>
+            <h2 id="list-title">商品明細</h2>
+            <p>運費會依所有未包郵商品加總，方便同一訂單內有多項商品時核對。</p>
+          </div>
+          <button id="clearList" class="ghost-button" type="button">清空清單</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>購買日期</th>
+                <th>商品圖片</th>
+                <th>商品</th>
+                <th>商品金額</th>
+                <th>運費</th>
+                <th>包郵</th>
+                <th>稅費</th>
+                <th>單項總額</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="purchaseRows"></tbody>
+          </table>
+          <p id="emptyState" class="empty-state">尚未新增商品，請先填寫上方表單。</p>
+        </div>
+
+        <div class="totals-grid" aria-live="polite">
+          <div>
+            <span>商品小計</span>
+            <strong id="subtotal">$0.00</strong>
+          </div>
+          <div>
+            <span>運費總和</span>
+            <strong id="shippingTotal">$0.00</strong>
+          </div>
+          <div>
+            <span>稅費總和</span>
+            <strong id="taxTotal">$0.00</strong>
+          </div>
+          <div class="highlight-total">
+            <span>總額</span>
+            <strong id="finalTotal">$0.00</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
